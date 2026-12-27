@@ -1,0 +1,47 @@
+version: 2
+
+models:
+  - name: journeys
+    columns:
+      - name: journey_id
+        data_tests: [unique, not_null]
+      - name: route_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('routes')
+                field: route_id
+      - name: scheduled_departure
+        data_tests: [not_null]
+      - name: business_date
+        data_tests: [not_null]
+      - name: status
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['operated', 'cancelled']
+
+  # Route and vehicle IDs repeat once per batch date. Unique indexes in the
+  # models enforce the (batch_date, ID) keys.
+  - name: routes
+    columns:
+      - name: route_id
+        data_tests: [not_null]
+      - name: route_name
+        data_tests: [not_null]
+
+  - name: vehicles
+    columns:
+      - name: vehicle_id
+        data_tests: [not_null]
+      - name: capacity
+        data_tests: [not_null]
+
+  - name: rejected_records
+    columns:
+      - name: rejection_id
+        data_tests: [unique, not_null]
+      - name: rejection_reason
+        data_tests: [not_null]
