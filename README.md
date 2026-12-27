@@ -73,6 +73,19 @@ docker compose exec airflow airflow tasks clear transit_pipeline -s 2026-12-01 -
 
 With the supplied data, expect 2,895 clean journeys, 15 report rows and 52,980 passengers. `sql/route_report.sql` has the queries that answer the business questions.
 
+## Test recovery
+
+This test loads one date, loads it again, interrupts a load halfway and then recovers it. It uses a temporary database, so the main tables don't change. Run the pipeline at least once first.
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+pip install -r requirements.txt -r transit_dbt/requirements.txt
+python scripts/verify_recovery.py --date 2026-12-01
+```
+
+A message about a simulated failure is expected. New results are saved in `evidence/activity_2_4`. The results used in the report are `evidence/runs.csv` and `evidence/expected_vs_actual.csv`.
+
 ## Configuration
 
 | Setting | Where | Default |
