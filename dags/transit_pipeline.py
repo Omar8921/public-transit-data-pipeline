@@ -35,8 +35,9 @@ with DAG(
 ) as dag:
     create_tables = step(
         'create_raw_tables',
-        'cd scripts; python -c "from run_spark import ROOT, connect; '
-        "connect().execute((ROOT / 'sql/init_raw.sql').read_text(encoding='utf-8-sig'))\""
+        'cd scripts; python -c "from run_spark import ROOT, connect; conn = connect(); '
+        "[conn.execute((ROOT / 'sql' / name).read_text(encoding='utf-8-sig')) "
+        "for name in ('init_raw.sql', 'roles.sql')]\""
     )
 
     # The last printed line holds the snapshot path, which Airflow passes on.

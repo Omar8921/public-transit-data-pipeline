@@ -10,7 +10,7 @@ Airflow runs these tasks in order for each business date:
 
 | Task | What it does |
 |---|---|
-| `create_raw_tables` | Creates the schemas and raw tables if they don't exist |
+| `create_raw_tables` | Creates the schemas, raw tables and access roles if they don't exist |
 | `ingest_landing` | Copies the CSV files and saves the routes from the API in a new landing folder |
 | `load_raw` | Replaces that date in the raw tables in one transaction |
 | `dbt_run` | Builds the staging and analytics tables |
@@ -95,6 +95,16 @@ Git ignores `.env` and `data/`. Keep passwords out of every other file.
 | dbt Core, dbt-postgres | 1.12.8, 1.11.0 | `airflow/requirements.txt` |
 | FastAPI | 0.168.4 | `api/requirements.txt` |
 
+## Data access
+
+The pipeline creates three roles without logins: `transit_manager`, `transit_analyst` and `transit_engineer`. [GOVERNANCE.md](GOVERNANCE.md) lists what each one can see and why. To check them:
+
+```powershell
+Get-Content sql/check_access.sql | docker compose exec -T postgres psql -U transit -d transit
+```
+
+Three queries end with `permission denied`. That is the expected result.
+
 ## Folders
 
 | Folder | Contents |
@@ -102,7 +112,7 @@ Git ignores `.env` and `data/`. Keep passwords out of every other file.
 | `api` | Local routes API |
 | `airflow`, `dags` | Airflow image and DAG |
 | `scripts` | Data generator, ingestion, Spark job and recovery test |
-| `sql` | Raw table setup and report queries |
+| `sql` | Raw table setup, access roles and report queries |
 | `transit_dbt` | dbt models and tests |
 | `evidence` | Saved results, logs and screenshots |
 

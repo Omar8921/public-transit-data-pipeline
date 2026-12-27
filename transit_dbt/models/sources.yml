@@ -3,7 +3,20 @@ version: 2
 sources:
   - name: raw
     schema: raw
+    description: Source records as received, stored as text. Contains sensitive fields. Engineers only.
     tables:
       - name: journeys
+        description: Daily journey records from CSV. Each row also has run_id, batch_date, source_file, source_row and ingested_at.
+        columns:
+          - name: driver_id
+            description: Sensitive. Identifies the driver. Not used after raw.
+          - name: gps_latitude
+            description: Sensitive. Vehicle location. Not used after raw.
+          - name: gps_longitude
+            description: Sensitive. Vehicle location. Not used after raw.
+          - name: passenger_count
+            description: Passengers on board at departure, as received. May contain words or impossible numbers.
       - name: vehicles
+        description: Vehicle IDs and capacities from CSV.
       - name: routes
+        description: Route names and service areas from the routes API.

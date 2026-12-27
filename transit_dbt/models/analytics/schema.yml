@@ -2,19 +2,39 @@ version: 2
 
 models:
   - name: daily_route_performance
+    description: Management report with one row per route per business date. Contains no sensitive fields.
     columns:
       - name: business_date
+        description: Date of the scheduled departures.
         data_tests: [not_null]
       - name: route_id
+        description: Route ID.
         data_tests:
           - not_null
           - relationships:
               arguments:
                 to: ref('routes')
                 field: route_id
+      - name: route_name
+        description: Route name on that date.
+      - name: service_area
+        description: Part of the city the route serves.
       - name: scheduled_journeys
+        description: Accepted journeys, including cancelled ones.
         data_tests: [not_null]
       - name: operated_journeys
+        description: Journeys that ran.
         data_tests: [not_null]
       - name: cancelled_journeys
+        description: Journeys that were cancelled.
         data_tests: [not_null]
+      - name: total_passengers
+        description: Sum of valid passenger counts. Empty if journeys ran but none had a valid count.
+      - name: total_delay_minutes
+        description: Sum of valid delays in minutes.
+      - name: valid_delay_count
+        description: Number of journeys with a valid delay.
+      - name: avg_delay_minutes
+        description: Total delay divided by the number of valid delays.
+      - name: cancellation_rate
+        description: Cancelled journeys as a percentage of scheduled journeys.
