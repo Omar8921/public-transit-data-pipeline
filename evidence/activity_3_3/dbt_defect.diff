@@ -1,0 +1,12 @@
+diff --git a/transit_dbt/models/staging/journey_checks.sql b/transit_dbt/models/staging/journey_checks.sql
+index 59ef665..097f01f 100644
+--- a/transit_dbt/models/staging/journey_checks.sql
++++ b/transit_dbt/models/staging/journey_checks.sql
+@@ -72,7 +72,6 @@ select
+     end as actual_departure,
+     case
+         when j.status = 'operated' and not c.passenger_conflict
+-         and j.passenger_count between 0 and v.capacity
+         then j.passenger_count
+     end as passenger_count,
+     case
