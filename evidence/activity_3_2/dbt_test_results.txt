@@ -1,0 +1,58 @@
+14:52:25  Running with dbt=1.12.8
+14:52:26  Registered adapter: postgres=1.11.0
+14:52:27  Found 6 models, 1 analysis, 23 data tests, 3 sources, 481 macros
+14:52:27  
+14:52:27  Concurrency: 2 threads (target='dev')
+14:52:27  
+14:52:27  1 of 23 START test accepted_values_journeys_status__operated__cancelled ........ [RUN]
+14:52:27  2 of 23 START test not_null_daily_route_performance_business_date .............. [RUN]
+14:52:27  2 of 23 PASS not_null_daily_route_performance_business_date .................... [PASS in 0.16s]
+14:52:27  1 of 23 PASS accepted_values_journeys_status__operated__cancelled .............. [PASS in 0.16s]
+14:52:27  3 of 23 START test not_null_daily_route_performance_cancelled_journeys ......... [RUN]
+14:52:27  4 of 23 START test not_null_daily_route_performance_operated_journeys .......... [RUN]
+14:52:27  3 of 23 PASS not_null_daily_route_performance_cancelled_journeys ............... [PASS in 0.07s]
+14:52:27  5 of 23 START test not_null_daily_route_performance_route_id ................... [RUN]
+14:52:27  4 of 23 PASS not_null_daily_route_performance_operated_journeys ................ [PASS in 0.09s]
+14:52:27  6 of 23 START test not_null_daily_route_performance_scheduled_journeys ......... [RUN]
+14:52:28  5 of 23 PASS not_null_daily_route_performance_route_id ......................... [PASS in 0.06s]
+14:52:28  7 of 23 START test not_null_journeys_business_date ............................. [RUN]
+14:52:28  6 of 23 PASS not_null_daily_route_performance_scheduled_journeys ............... [PASS in 0.06s]
+14:52:28  8 of 23 START test not_null_journeys_journey_id ................................ [RUN]
+14:52:28  7 of 23 PASS not_null_journeys_business_date ................................... [PASS in 0.06s]
+14:52:28  9 of 23 START test not_null_journeys_route_id .................................. [RUN]
+14:52:28  8 of 23 PASS not_null_journeys_journey_id ...................................... [PASS in 0.06s]
+14:52:28  10 of 23 START test not_null_journeys_scheduled_departure ...................... [RUN]
+14:52:28  9 of 23 PASS not_null_journeys_route_id ........................................ [PASS in 0.05s]
+14:52:28  11 of 23 START test not_null_journeys_status ................................... [RUN]
+14:52:28  11 of 23 PASS not_null_journeys_status ......................................... [PASS in 0.05s]
+14:52:28  10 of 23 PASS not_null_journeys_scheduled_departure ............................ [PASS in 0.08s]
+14:52:28  12 of 23 START test not_null_rejected_records_rejection_id ..................... [RUN]
+14:52:28  13 of 23 START test not_null_rejected_records_rejection_reason ................. [RUN]
+14:52:28  13 of 23 PASS not_null_rejected_records_rejection_reason ....................... [PASS in 0.07s]
+14:52:28  14 of 23 START test not_null_routes_route_id ................................... [RUN]
+14:52:28  12 of 23 PASS not_null_rejected_records_rejection_id ........................... [PASS in 0.10s]
+14:52:28  15 of 23 START test not_null_routes_route_name ................................. [RUN]
+14:52:28  14 of 23 PASS not_null_routes_route_id ......................................... [PASS in 0.07s]
+14:52:28  16 of 23 START test not_null_vehicles_capacity ................................. [RUN]
+14:52:28  15 of 23 PASS not_null_routes_route_name ....................................... [PASS in 0.07s]
+14:52:28  17 of 23 START test not_null_vehicles_vehicle_id ............................... [RUN]
+14:52:28  16 of 23 PASS not_null_vehicles_capacity ....................................... [PASS in 0.06s]
+14:52:28  18 of 23 START test one_row_per_route_per_day .................................. [RUN]
+14:52:28  17 of 23 PASS not_null_vehicles_vehicle_id ..................................... [PASS in 0.06s]
+14:52:28  19 of 23 START test passenger_count_within_capacity ............................ [RUN]
+14:52:28  18 of 23 PASS one_row_per_route_per_day ........................................ [PASS in 0.06s]
+14:52:28  20 of 23 START test relationships_daily_route_performance_route_id__route_id__ref_routes_  [RUN]
+14:52:28  19 of 23 PASS passenger_count_within_capacity .................................. [PASS in 0.05s]
+14:52:28  21 of 23 START test relationships_journeys_route_id__route_id__ref_routes_ ..... [RUN]
+14:52:28  20 of 23 PASS relationships_daily_route_performance_route_id__route_id__ref_routes_  [PASS in 0.08s]
+14:52:28  22 of 23 START test unique_journeys_journey_id ................................. [RUN]
+14:52:28  21 of 23 PASS relationships_journeys_route_id__route_id__ref_routes_ ........... [PASS in 0.08s]
+14:52:28  23 of 23 START test unique_rejected_records_rejection_id ....................... [RUN]
+14:52:28  22 of 23 PASS unique_journeys_journey_id ....................................... [PASS in 0.07s]
+14:52:28  23 of 23 PASS unique_rejected_records_rejection_id ............................. [PASS in 0.04s]
+14:52:28  
+14:52:28  Finished running 23 data tests in 0 hours 0 minutes and 1.19 seconds (1.19s).
+14:52:28  
+14:52:28  Completed successfully
+14:52:28  
+14:52:28  Done. PASS=23 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=23

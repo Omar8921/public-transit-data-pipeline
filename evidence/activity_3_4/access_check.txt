@@ -1,0 +1,50 @@
+Permissions by role
+       role       |            table_name             | can_read | can_write 
+------------------+-----------------------------------+----------+-----------
+ transit_analyst  | analytics.daily_route_performance | t        | f
+ transit_analyst  | raw.journeys                      | f        | f
+ transit_analyst  | staging.journeys                  | t        | f
+ transit_engineer | analytics.daily_route_performance | t        | t
+ transit_engineer | raw.journeys                      | t        | t
+ transit_engineer | staging.journeys                  | t        | t
+ transit_manager  | analytics.daily_route_performance | t        | f
+ transit_manager  | raw.journeys                      | f        | f
+ transit_manager  | staging.journeys                  | f        | f
+(9 rows)
+
+Manager reads the report
+ report_rows 
+-------------
+          15
+(1 row)
+
+Manager tries staging
+ERROR:  permission denied for schema staging
+LINE 1: SELECT count(*) FROM staging.journeys;
+                             ^
+Analyst reads staging
+ clean_journeys 
+----------------
+           2895
+(1 row)
+
+Analyst tries driver IDs in raw
+ERROR:  permission denied for schema raw
+LINE 1: SELECT driver_id FROM raw.journeys LIMIT 1;
+                              ^
+Analyst tries to change the report
+ERROR:  permission denied for table daily_route_performance
+Engineer reads raw
+ raw_rows 
+----------
+     3060
+(1 row)
+
+Sensitive columns by schema
+ schema_name | sensitive_columns 
+-------------+-------------------
+ raw         |                 3
+ analytics   |                 0
+ staging     |                 0
+(3 rows)
+

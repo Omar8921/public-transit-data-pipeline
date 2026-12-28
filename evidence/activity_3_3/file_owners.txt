@@ -1,0 +1,3 @@
+185(UNKNOWN) 755 transit-spark-4f62cn1w/previous/silver
+50000(airflow) 755 parquet/silver
+uid=50000(airflow) gid=0(root) groups=0(root)

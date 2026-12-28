@@ -1,0 +1,6 @@
+# Installed in a separate environment so they cannot conflict with Airflow.
+dbt-core==1.12.8
+dbt-postgres==1.11.0
+psycopg[binary]==3.3.11
+python-dotenv==1.2.4
+pyspark==4.0.1
