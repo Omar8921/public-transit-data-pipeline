@@ -132,8 +132,6 @@ def main():
     p.add_argument("--date", type=date.fromisoformat, default=date(2026, 12, 1))
     day = p.parse_args().date
     init = ROOT / "sql/init_raw.sql"
-    if not init.is_file():
-        init = ROOT / "scripts/activity2_assets/init_raw.sql"
     if not shutil.which("dbt"):
         raise SystemExit("Activate the virtual environment used for Activity 2.2 first.")
     if "env_var('POSTGRES_DB'" not in (PROJECT / "profiles.yml").read_text(encoding="utf-8"):
@@ -179,8 +177,6 @@ def main():
         for key, val in expected.items()
     ])
     print(f"PASS: baseline, rerun, rollback and recovery verified. Evidence in {OUTPUT}", flush=True)
-    from activity_report import build
-    build()
 
 
 if __name__ == "__main__":
